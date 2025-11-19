@@ -1,10 +1,4 @@
-using System.Runtime.InteropServices;
-using Amazon;
 using Amazon.S3;
-using Amazon.S3.Model;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using S3Test;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +8,9 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddDefaultAWSOptions(builder.Configuration.GetAWSOptions());
+builder.Services.AddAWSService<IAmazonS3>();
 
 var app = builder.Build();
 
