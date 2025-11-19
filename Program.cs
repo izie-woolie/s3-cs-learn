@@ -1,5 +1,8 @@
+using System.Runtime.InteropServices;
 using Amazon;
 using Amazon.S3;
+using Amazon.S3.Model;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using S3Test;
 
@@ -12,19 +15,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.Configure<S3Settings>(builder.Configuration.GetSection("S3Settings"));
-
-builder.Services.AddSingleton<IAmazonS3>(sp =>
-{
-    var s3Settings = sp.GetRequiredService<IOptions<S3Settings>>().Value;
-
-    var config = new AmazonS3Config
-    {
-        RegionEndpoint = RegionEndpoint.GetBySystemName(s3Settings.Region)
-    };
-
-    return new AmazonS3Client(config);
-});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
